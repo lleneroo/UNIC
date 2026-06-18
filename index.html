@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЮНИК-СТАРТ - Инженерный 3D-Конструктор</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #2d3748;
+        }
+
+        .gradient-text {
+            color: #ff6c57;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 108, 87, 0.15);
+        }
+
+        .parallax-image {
+            transition: transform 0.3s ease-out;
+        }
+
+        .parallax-image:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-gradient {
+            background: #ff6c57;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            background: #e55a45;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 108, 87, 0.3);
+        }
+
+        .section-number {
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.03;
+            position: absolute;
+            top: 0;
+            left: 0;
+            line-height: 1;
+            pointer-events: none;
+            color: #575fff;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #ff6c57;
+            top: 10%;
+            right: 5%;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: #575fff;
+            bottom: 10%;
+            left: 5%;
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .decorative-line {
+            position: absolute;
+            border-radius: 100px;
+            opacity: 1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .line-1 {
+            width: 120vw;
+            height: 40px;
+            background: #ff6c57;
+            top: 15%;
+            left: -10vw;
+            transform: rotate(-5deg);
+        }
+
+        .line-2 {
+            width: 130vw;
+            height: 35px;
+            background: #ff6c57;
+            bottom: 25%;
+            right: -15vw;
+            transform: rotate(8deg);
+        }
+
+        .line-3 {
+            width: 110vw;
+            height: 30px;
+            background: #ff6c57;
+            top: 55%;
+            left: -10vw;
+            transform: rotate(-3deg);
+        }
+
+        .curved-line {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border: 30px solid #ff6c57;
+            border-radius: 50%;
+            opacity: 1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .curved-1 {
+            top: -400px;
+            right: -300px;
+        }
+
+        .curved-2 {
+            bottom: -400px;
+            left: -300px;
+            border-color: #ff6c57;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-lg shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="pictures/logo.jpg" alt="ЮНИК-СТАРТ" class="w-12 h-12 rounded-lg object-cover">
+                    <span class="text-2xl font-black gradient-text">ЮНИК-СТАРТ</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-700 hover:text-orange-500 font-medium transition">Главная</a>
+                    <a href="#about" class="text-gray-700 hover:text-orange-500 font-medium transition">О продукте</a>
+                    <a href="#features" class="text-gray-700 hover:text-orange-500 font-medium transition">Особенности</a>
+                    <a href="#advantages" class="text-gray-700 hover:text-orange-500 font-medium transition">Преимущества</a>
+                    <a href="#contact" class="text-gray-700 hover:text-orange-500 font-medium transition">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="decorative-line line-1"></div>
+        <div class="decorative-line line-2"></div>
+        <div class="curved-line curved-1"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 bg-white/95 backdrop-blur-sm p-10 rounded-3xl shadow-xl relative z-20">
+                    <div class="inline-block">
+                        <span class="bg-orange-50 text-orange-600 px-4 py-2 rounded-full text-sm font-semibold border border-orange-200">
+                            Проект ЮНИК-СТАРТ
+                        </span>
+                    </div>
+
+                    <h1 class="text-6xl lg:text-7xl font-black leading-tight text-gray-900">
+                        Инженерный<br/>
+                        <span class="gradient-text">3D-Конструктор</span><br/>
+                        ЮНИК-СТАРТ
+                    </h1>
+
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Первый инженерный опыт в области энергетического машиностроения.
+                        Инновационный продукт на базе многолетнего опыта преподавания.
+                    </p>
+
+                    <div class="flex items-center space-x-8 pt-8 border-t border-gray-200">
+                        <div>
+                            <div class="text-4xl font-black text-orange-500">100%</div>
+                            <div class="text-sm text-gray-600 font-medium">Достоверность</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-orange-500">5</div>
+                            <div class="text-sm text-gray-600 font-medium">Силовых схем</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-orange-500">3</div>
+                            <div class="text-sm text-gray-600 font-medium">Этапа обучения</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative floating bg-white/95 backdrop-blur-sm p-8 rounded-3xl shadow-xl z-20">
+                    <img src="pictures/render6.png" alt="ЮНИК-СТАРТ" class="w-full h-auto parallax-image rounded-3xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 bg-indigo-50 overflow-hidden">
+        <div class="section-number">01</div>
+        <div class="decorative-line line-3"></div>
+        <div class="curved-line curved-2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 bg-white/95 backdrop-blur-sm p-8 rounded-3xl shadow-xl relative z-20">
+                    <img src="pictures/render3.png" alt="Техническое решение" class="w-full h-auto rounded-3xl">
+                </div>
+
+                <div class="order-1 lg:order-2 space-y-6 bg-white/95 backdrop-blur-sm p-10 rounded-3xl shadow-xl relative z-20">
+                    <h2 class="text-5xl font-black leading-tight text-gray-900">
+                        Техническое<br/>Решение
+                    </h2>
+
+                    <p class="text-xl leading-relaxed text-gray-700">
+                        Физическая 3D-модель – набор разборных деталей, изготовленных методом 3D-печати,
+                        воспроизводящих реальную конструкцию узлов двигателей летательных аппаратов.
+                    </p>
+
+                    <p class="text-lg leading-relaxed text-gray-600">
+                        Модульная система позволяет масштабировать этапы обучения: от силовых схем до VR-комплекса.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-indigo-600">5</div>
+                            <div class="text-sm text-gray-600">Силовых схем</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-indigo-600">3</div>
+                            <div class="text-sm text-gray-600">Этапа обучения</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-indigo-600">100%</div>
+                            <div class="text-sm text-gray-600">Достоверность</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="relative py-24 bg-white">
+        <div class="section-number">02</div>
+        <div class="decorative-line line-1"></div>
+        <div class="curved-line curved-1"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 bg-white/95 backdrop-blur-sm p-10 rounded-3xl shadow-xl max-w-3xl mx-auto relative z-20">
+                <h2 class="text-5xl font-black mb-4 text-gray-900">
+                    <span class="gradient-text">Особенности</span> конструктора
+                </h2>
+                <p class="text-xl text-gray-600">Инновационный подход к инженерному образованию</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-hover bg-orange-50 p-8 rounded-2xl shadow-md border border-orange-200">
+                    <div class="icon-box bg-orange-100 text-orange-600 mb-6">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Уникальность</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Единственный конструктор на базе реальных чертежей двигателей летательных аппаратов
+                    </p>
+                </div>
+
+                <div class="card-hover bg-indigo-50 p-8 rounded-2xl shadow-md border border-indigo-200">
+                    <div class="icon-box bg-indigo-100 text-indigo-600 mb-6">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Методология</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Проработанная методология перевода технических знаний в форму 3D-конструирования
+                    </p>
+                </div>
+
+                <div class="card-hover bg-orange-50 p-8 rounded-2xl shadow-md border border-orange-200">
+                    <div class="icon-box bg-orange-100 text-orange-600 mb-6">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Доступность</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Низкая себестоимость благодаря собственному производству методом 3D-печати
+                    </p>
+                </div>
+
+                <div class="card-hover bg-indigo-50 p-8 rounded-2xl shadow-md border border-indigo-200">
+                    <div class="icon-box bg-indigo-100 text-indigo-600 mb-6">
+                        04
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Модульность</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Три этапа обучения с переходом к VR-комплексу
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="relative py-24 bg-slate-50">
+        <div class="section-number text-gray-900">03</div>
+        <div class="decorative-line line-2"></div>
+        <div class="decorative-line line-3"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 bg-white/95 backdrop-blur-sm p-10 rounded-3xl shadow-xl relative z-20">
+                    <h2 class="text-5xl font-black leading-tight text-gray-900">
+                        Преимущества<br/>
+                        <span class="gradient-text">ЮНИК-СТАРТ</span>
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-orange-200 rounded-xl flex items-center justify-center text-orange-700 font-bold text-xl">
+                                01
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 text-gray-900">Отсутствие прямых аналогов</h3>
+                                <p class="text-gray-600">
+                                    Крупнейшая коллекция двигателей среди вузов России. Уникальные чертежи и конструкции.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-indigo-200 rounded-xl flex items-center justify-center text-indigo-700 font-bold text-xl">
+                                02
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 text-gray-900">Встроенная методология</h3>
+                                <p class="text-gray-600">
+                                    Апробированная на школьниках и студентах система обучения.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-orange-200 rounded-xl flex items-center justify-center text-orange-700 font-bold text-xl">
+                                03
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 text-gray-900">Низкая себестоимость</h3>
+                                <p class="text-gray-600">
+                                    Производство на принтере VORON 2.4. Возможность мелкосерийного выпуска.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-indigo-200 rounded-xl flex items-center justify-center text-indigo-700 font-bold text-xl">
+                                04
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2 text-gray-900">Модульная система</h3>
+                                <p class="text-gray-600">
+                                    Сборка → Испытания (VR/AR) → Производство. Поэтапное освоение материала.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative bg-white/95 backdrop-blur-sm p-8 rounded-3xl shadow-xl z-20">
+                    <img src="pictures/render4.png" alt="Преимущества" class="w-full h-auto rounded-3xl floating">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 bg-orange-50 overflow-hidden">
+        <div class="curved-line curved-2"></div>
+        <div class="decorative-line line-1"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center space-y-8">
+                <h2 class="text-5xl font-black text-gray-900 bg-white/95 backdrop-blur-sm px-10 py-6 rounded-3xl shadow-xl inline-block">Целевая <span style="color: #ff6c57;">аудитория</span></h2>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-white px-6 py-3 rounded-full font-semibold text-gray-700 border border-orange-200 shadow-sm">
+                        Школьники 1-11 класс
+                    </span>
+                    <span class="bg-white px-6 py-3 rounded-full font-semibold text-gray-700 border border-orange-200 shadow-sm">
+                        Студенты 1-2 курс
+                    </span>
+                    <span class="bg-white px-6 py-3 rounded-full font-semibold text-gray-700 border border-orange-200 shadow-sm">
+                        Образовательные учреждения
+                    </span>
+                    <span class="bg-white px-6 py-3 rounded-full font-semibold text-gray-700 border border-orange-200 shadow-sm">
+                        Технические вузы
+                    </span>
+                </div>
+
+                <div class="bg-white/95 backdrop-blur-sm p-10 rounded-3xl shadow-xl text-left max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Область применения:</h3>
+
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed">
+                            <strong class="text-gray-900">Среднеобразовательные учреждения:</strong> частные школы с техническим уклоном, государственные бюджетные образовательные учреждения, технические колледжи и др.
+                        </p>
+
+                        <p class="leading-relaxed">
+                            <strong class="text-gray-900">Дополнительное образование:</strong> ДЮЦ, «Кванториумы», IT-кубы, дома творчества.
+                        </p>
+
+                        <p class="leading-relaxed">
+                            <strong class="text-gray-900">Высшие учебные заведения:</strong> технические вузы.
+                        </p>
+
+                        <p class="leading-relaxed">
+                            <strong class="text-gray-900">Целевые предприятия и организации.</strong>
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-gray-200">
+                        <p class="text-xl font-bold text-orange-500">
+                            Рынок: профессиональное и дополнительное образование
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Plan Section -->
+    <section id="plan" class="relative py-24 bg-white overflow-hidden">
+        <div class="decorative-line line-1"></div>
+        <div class="decorative-line line-2"></div>
+        <div class="decorative-line line-3"></div>
+        <div class="curved-line curved-1"></div>
+        <div class="curved-line curved-2"></div>
+        <div class="curved-line curved-3"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-black text-gray-900 uppercase tracking-tight mb-8 bg-white/95 backdrop-blur-sm px-10 py-6 rounded-3xl shadow-xl inline-block" style="font-size: 48px;">
+                    План Реализации <span style="color: #ff6c57;">Проекта</span>
+                </h2>
+            </div>
+
+            <!-- Key Task Block -->
+            <div class="bg-white/95 backdrop-blur-sm p-12 rounded-3xl shadow-xl mb-16 border-4 transition-all duration-300 hover:shadow-2xl hover:scale-[1.01]" style="border-color: #ff6c57;">
+                <div class="text-center">
+                    <h3 class="text-3xl font-black uppercase mb-6 tracking-wide" style="color: #ff6c57;">КЛЮЧЕВАЯ ТЕХЗАДАЧА</h3>
+                    <p class="text-xl text-gray-900 leading-relaxed font-medium">
+                        Создание развивающегося 3D-конструктора, на базе реальных силовых схем двигателей летательных аппаратов, с целью популяризации инженерных специальностей
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="mb-20">
+                <h3 class="text-4xl font-black text-gray-900 uppercase mb-10 tracking-wide">РЕСУРСЫ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- People -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-[#ff6c57] transition-all duration-300 hover:shadow-lg hover:bg-gray-100">
+                        <div class="text-5xl mb-4"></div>
+                        <h4 class="text-2xl font-black uppercase mb-4" style="color: #ff6c57;">ЛЮДИ</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            <span class="font-bold text-gray-900">3 сотрудника:</span><br/>
+                            • Высококвалифицированный инженер-конструктор<br/>
+                            • Программист<br/>
+                            • Специалист в области FDM-печати
+                        </p>
+                    </div>
+                    <!-- Equipment -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-[#ff6c57] transition-all duration-300 hover:shadow-lg hover:bg-gray-100">
+                        <div class="text-5xl mb-4"></div>
+                        <h4 class="text-2xl font-black uppercase mb-4" style="color: #ff6c57;">ОБОРУДОВАНИЕ</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            <span class="font-bold text-gray-900">Термопластавтомат</span><br/>
+                            Закупка за счет средств гранта
+                        </p>
+                    </div>
+                    <!-- Partnership -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-[#ff6c57] transition-all duration-300 hover:shadow-lg hover:bg-gray-100">
+                        <div class="text-5xl mb-4"></div>
+                        <h4 class="text-2xl font-black uppercase mb-4" style="color: #ff6c57;">ПАРТНЕРСТВО</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            • Среднеобразовательные учреждения<br/>
+                            • Высшие образовательные учреждения<br/>
+                            • Целевые предприятия и организации
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline / Quarters -->
+            <div class="mb-20">
+                <h3 class="text-4xl font-black text-gray-900 uppercase mb-10 tracking-wide">ЭТАПЫ ПО КВАРТАЛАМ</h3>
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="bg-orange-50 p-8 rounded-2xl border-l-8 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:bg-orange-100" style="border-color: #ff6c57;">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-20 h-20 rounded-full flex items-center justify-center" style="background-color: #ff6c57;">
+                                    <span class="text-3xl font-black text-white">Q1</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-2xl font-black text-gray-900 uppercase mb-3">1-3 МЕСЯЦ</h4>
+                                <ul class="text-lg text-gray-700 space-y-2">
+                                    <li>• Опытный образец</li>
+                                    <li>• Испытания</li>
+                                    <li>• Отработка методологии</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-indigo-50 p-8 rounded-2xl border-l-8 border-indigo-500 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:bg-indigo-100">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center">
+                                    <span class="text-3xl font-black text-white">Q2</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-2xl font-black text-gray-900 uppercase mb-3">4-6 МЕСЯЦ</h4>
+                                <ul class="text-lg text-gray-700 space-y-2">
+                                    <li>• Оптимизация формы и содержания</li>
+                                    <li>• Создание единого дизайн-кода</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-orange-50 p-8 rounded-2xl border-l-8 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:bg-orange-100" style="border-color: #ff6c57;">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-20 h-20 rounded-full flex items-center justify-center" style="background-color: #ff6c57;">
+                                    <span class="text-3xl font-black text-white">Q3</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-2xl font-black text-gray-900 uppercase mb-3">7-9 МЕСЯЦ</h4>
+                                <ul class="text-lg text-gray-700 space-y-2">
+                                    <li>• Создание упаковки и руководства пользователя</li>
+                                    <li>• Создание специализированной группы в соц. сетях для тех. поддержки, загрузки обновлений и новостей о продукте</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-indigo-50 p-8 rounded-2xl border-l-8 border-indigo-500 border-indigo-500 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:bg-indigo-100">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center">
+                                    <span class="text-3xl font-black text-white">Q4</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-2xl font-black text-gray-900 uppercase mb-3">10-12 МЕСЯЦ</h4>
+                                <ul class="text-lg text-gray-700 space-y-2">
+                                    <li>• Изготовление 50-ти первых серийных образцов</li>
+                                    <li>• Дистрибуция в профильные вузы и школы</li>
+                                    <li>• Подготовка материалов для защиты полезной модели или патента</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget / Planned Expenses -->
+            <div>
+                <h3 class="text-4xl font-black text-gray-900 uppercase mb-10 tracking-wide">ПЛАНИРУЕМЫЕ ЗАТРАТЫ</h3>
+                <div class="bg-gray-50 p-10 rounded-3xl border-2 border-gray-200 transition-all duration-300 hover:shadow-lg hover:border-gray-300">
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="flex justify-between items-start pb-6 border-b-2 border-dashed border-gray-300">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span class="w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl" style="background-color: #ff6c57;">1</span>
+                                    <h4 class="text-xl font-bold text-gray-900">Фонд оплаты труда</h4>
+                                </div>
+                                <p class="text-gray-600 ml-16">3 специалиста × частичная занятость на 6 мес.</p>
+                            </div>
+                            <div class="text-right ml-8">
+                                <p class="text-4xl font-black" style="color: #ff6c57;">200 000 ₽</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex justify-between items-start pb-6 border-b-2 border-dashed border-gray-300">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span class="w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl" style="background-color: #ff6c57;">2</span>
+                                    <h4 class="text-xl font-bold text-gray-900">Разработка опытного образца + формирование методологии</h4>
+                                </div>
+                            </div>
+                            <div class="text-right ml-8">
+                                <p class="text-4xl font-black" style="color: #ff6c57;">55 000 ₽</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex justify-between items-start pb-6 border-b-2 border-dashed border-gray-300">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span class="w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl" style="background-color: #ff6c57;">3</span>
+                                    <h4 class="text-xl font-bold text-gray-900">Создание упаковки, руководства пользователя и группы техподдержки в соц. сетях</h4>
+                                </div>
+                            </div>
+                            <div class="text-right ml-8">
+                                <p class="text-4xl font-black" style="color: #ff6c57;">125 000 ₽</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="flex justify-between items-start pb-6 border-b-2 border-dashed border-gray-300">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span class="w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl" style="background-color: #ff6c57;">4</span>
+                                    <h4 class="text-xl font-bold text-gray-900">Оформление РИД</h4>
+                                </div>
+                            </div>
+                            <div class="text-right ml-8">
+                                <p class="text-4xl font-black" style="color: #ff6c57;">6 000 ₽</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span class="w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl" style="background-color: #ff6c57;">5</span>
+                                    <h4 class="text-xl font-bold text-gray-900">Изготовление мелкосерийной партии</h4>
+                                </div>
+                            </div>
+                            <div class="text-right ml-8">
+                                <p class="text-4xl font-black" style="color: #ff6c57;">114 000 ₽</p>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="mt-10 pt-8 border-t-4" style="border-color: #ff6c57;">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-3xl font-black text-gray-900 uppercase">ИТОГО:</h4>
+                                <p class="text-6xl font-black" style="color: #ff6c57;">500 000 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-orange-400">О ПРОЕКТЕ</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Проект поддержан программой «УМНИК-СТАРТ» Фонда содействия инновациям.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-orange-400">КОНТАКТЫ</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Самарский национальный исследовательский университет<br/>
+                        Направление: Проектирование двигателей летательных аппаратов
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-orange-400">ПАРТНЕРЫ</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Самарский национальный исследовательский университет имени академика С. П. Королёва<br/>
+                        Инжиниринговый центр<br/>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 ЮНИК-СТАРТ. Все права защищены. Проект Н1. Цифровые технологии</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
